@@ -3,11 +3,11 @@
 Sumber: PRD GAICHA (23 Desember 2026). Tanda § merujuk ke bagian PRD.
 Kerjakan berurutan. Setiap fase harus berfungsi penuh sebelum lanjut (§18).
 
-## Keputusan yang perlu dikonfirmasi ke pemilik
+## Keputusan Q1–Q8
 
-Kolom "Usulan" adalah saran default, belum keputusan pemilik.
+Keputusan kerja Fase 0, 24 Desember 2026. Mengikuti kolom usulan. Pemilik boleh mengubah sebelum tugas yang diblokir dikerjakan.
 
-| ID | Pertanyaan | Usulan | Memblokir |
+| ID | Pertanyaan | Keputusan | Memblokir |
 | --- | --- | --- | --- |
 | Q1 | Diskon per item atau per transaksi? | Keduanya; diskon transaksi dibagi proporsional ke item | T1.5 |
 | Q2 | Stok tidak cukup: tolak penjualan atau boleh minus? | Boleh minus, dengan peringatan | T1.6 |
@@ -20,10 +20,10 @@ Kolom "Usulan" adalah saran default, belum keputusan pemilik.
 
 ## Fase 0: Perencanaan
 
-- [ ] T0.1 Periksa proyek yang ada, tentukan tech stack dan arsitektur (§18)
-- [ ] T0.2 Rancang skema database dan relasi, dengan `outlet_id` di data inti (§16)
-- [ ] T0.3 Tulis spesifikasi rumus: alokasi, HPP, weighted average, estimasi margin, laba operasional (§4, §6, §10)
-- [ ] T0.4 Selesaikan Q1–Q8
+- [x] T0.1 Periksa proyek yang ada, tentukan tech stack dan arsitektur (§18)
+- [x] T0.2 Rancang skema database dan relasi, dengan `outlet_id` di data inti (§16)
+- [x] T0.3 Tulis spesifikasi rumus: alokasi, HPP, weighted average, estimasi margin, laba operasional (§4, §6, §10)
+- [x] T0.4 Selesaikan Q1–Q8
 
 ## Fase 1: Fondasi, produk, POS, inventaris
 

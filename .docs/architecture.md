@@ -2,20 +2,25 @@
 
 Dokumen ini menerjemahkan `.docs/PRD.md` menjadi rencana implementasi. Jika ada perbedaan, PRD yang menang.
 
+Skema kolom: `.docs/schema.md`. Rumus: `.docs/formulas.md`. Keputusan Q1–Q8: `.docs/task.md`.
+
 ## 1. Proyek saat ini
 
-Codebase masih Laravel Vue Starter Kit. Belum ada modul bisnis GAICHA.
+Diperiksa 24 Desember 2026. Codebase masih Laravel Vue Starter Kit. Belum ada modul bisnis GAICHA.
 
 Yang sudah ada:
 
-- Auth: Laravel Fortify (login, registrasi publik, reset password, verifikasi email, 2FA, passkey)
-- UI: Inertia.js + Vue 3 + Tailwind CSS v4 + komponen shadcn-vue + Lucide
+- PHP `^8.3`, Laravel `^13.17`, Fortify `^1.45`, Inertia Laravel `^3.0`
+- UI: Inertia Vue 3, Vue `^3.5`, Tailwind CSS v4, shadcn-vue (reka-ui), Lucide
+- Auth: login, registrasi publik, reset password, verifikasi email, 2FA, passkey
 - Halaman: Welcome, Dashboard placeholder, Settings (profil, keamanan, tampilan)
 - Tabel: `users`, `password_reset_tokens`, `sessions`, `cache`, `jobs`, kolom 2FA, `passkeys`
-- Tes: Pest
-- Default lokal: `DB_CONNECTION=sqlite`, `APP_TIMEZONE=UTC`, `APP_LOCALE=en`
+- `users` hanya `name`, `email`, `password` — belum ada `role` / `outlet_id`
+- Tes: Pest 4. Antrian default `database`
+- Default lokal: `DB_CONNECTION=sqlite`, timezone `UTC`, locale `en`
+- Rute bisnis: belum ada. Hanya `/`, `/dashboard`, settings
 
-Yang belum ada: role, produk, resep, POS, inventaris, alokasi, keuangan, analitik, ekspor.
+Yang belum ada: role, produk, resep, POS, inventaris, alokasi, keuangan, analitik, ekspor. TanStack Table disebut di design.md tetapi belum terpasang; pasang saat tabel laporan dikerjakan.
 
 ## 2. Tech stack
 
@@ -37,12 +42,18 @@ Jangan bangun asisten AI di dalam aplikasi. Jangan buka data bisnis lewat endpoi
 
 ## 3. Keputusan spesifikasi
 
-- Pengguna: **Pemilik** dan **Kasir**.
-- Aksi inti kasir: jualan dan lihat stok yang relevan di POS.
+Keputusan kerja Fase 0 (Q1–Q8). Pemilik boleh mengubah sebelum tugas terkait dikerjakan.
+
+- Pengguna: **Pemilik**, **Kasir**, **Staf** (Q6).
+- Diskon per item dan per transaksi. Diskon transaksi dibagi proporsional ke item (Q1).
+- Stok tidak cukup: penjualan tetap boleh, stok boleh minus, UI memberi peringatan (Q2).
+- Void: pilih kembalikan stok atau catat waste (Q3).
+- Gaji, listrik, sewa memotong Biaya Tetap. Setiap kategori punya `budget_bucket` yang bisa diatur (Q4).
+- Uang dan bahan: simpan `DECIMAL` 4 desimal, tampilan rupiah dibulatkan. Jangan pakai float (Q5).
+- Pajak dan biaya pembayaran: ada di pengaturan, default 0 (Q7).
+- Kasir tidak jalan offline di versi awal (Q8).
 - QRIS dan Transfer Bank: dicatat manual. Tidak ada payment gateway di versi ini.
 - Satu outlet dulu. Semua tabel bisnis wajib punya `outlet_id`.
-- Mata uang: IDR, bilangan bulat rupiah. Jangan pakai float.
-- Jumlah bahan: desimal, presisi cukup untuk ml/gram.
 - Zona waktu bisnis: `Asia/Jakarta`. Semua batas hari/minggu/bulan laporan memakai zona ini.
 - Locale UI: Indonesia. Format Rupiah jelas, contoh `Rp15.000`.
 - Pengaturan alokasi default (bisa diubah pemilik tanpa ubah kode): marketing 15%, biaya lain 5%, biaya tetap Rp1.760 per cup.
@@ -51,19 +62,21 @@ Jangan bangun asisten AI di dalam aplikasi. Jangan buka data bisnis lewat endpoi
 
 Registrasi publik dimatikan. Akun dibuat oleh pemilik.
 
-| Modul | Kasir | Pemilik |
-| --- | --- | --- |
-| POS, struk, riwayat penjualan | ya | ya |
-| Void/refund | tidak | ya |
-| Produk & resep | lihat | kelola |
-| Inventaris, pembelian, waste, opname | catat waste & lihat stok | kelola penuh |
-| Alokasi anggaran & pengeluaran | tidak | ya |
-| Keuangan, modal, prive, transfer akun | tidak | ya |
-| Dashboard bisnis, analitik, laporan, ekspor | tidak | ya |
-| Pengaturan bisnis & user | tidak | ya |
-| Pengaturan profil sendiri | ya | ya |
+| Modul | Kasir | Staf | Pemilik |
+| --- | --- | --- | --- |
+| POS, struk, riwayat penjualan | ya | tidak | ya |
+| Void/refund | tidak | tidak | ya |
+| Produk & resep | lihat | lihat | kelola |
+| Lihat stok | ya | ya | ya |
+| Catat waste | tidak | ya | ya |
+| Pembelian, penyesuaian, opname | tidak | tidak | ya |
+| Alokasi anggaran & pengeluaran | tidak | tidak | ya |
+| Keuangan, modal, prive, transfer akun | tidak | tidak | ya |
+| Dashboard bisnis, analitik, laporan, ekspor | tidak | tidak | ya |
+| Pengaturan bisnis & user | tidak | tidak | ya |
+| Pengaturan profil sendiri | ya | ya | ya |
 
-Kasir yang login masuk ke POS. Pemilik yang login masuk ke Dashboard hari ini.
+Kasir yang login masuk ke POS. Staf masuk ke Inventaris. Pemilik masuk ke Dashboard hari ini.
 
 ## 5. Arsitektur data
 
@@ -72,7 +85,7 @@ Setiap tabel bisnis memakai `id`, `outlet_id`, `created_at`, `updated_at`. Trans
 ### 5.1 Master
 
 - `outlets` — satu baris awal GAICHA
-- `users` — tambah `role` (`owner`/`cashier`), `outlet_id`, `is_active`
+- `users` — tambah `role` (`owner`/`cashier`/`staff`), `outlet_id`, `is_active`
 - `business_settings` — persen marketing, persen biaya lain, biaya tetap per cup, timezone, nama usaha
 - `units` — ml, liter, gram, kilogram, pcs, plus satuan kustom; simpan faktor ke satuan dasar
 - `categories`
@@ -99,7 +112,7 @@ Mengubah harga jual atau resep setelah transaksi tidak boleh mengubah angka di `
 
 Stok bahan = hasil penjumlahan `stock_movements`, disimpan juga di `ingredients.current_stock` dalam transaksi yang sama.
 
-HPP pembelian memperbarui rata-rata tertimbang:
+HPP pembelian memperbarui rata-rata tertimbang. Rumus lengkap ada di `.docs/formulas.md`.
 
 `biaya_baru = ((stok_lama × biaya_lama) + (qty_masuk × biaya_beli_satuan)) / (stok_lama + qty_masuk)`
 
@@ -153,15 +166,16 @@ Satu `DB::transaction`. Jika satu langkah gagal, rollback semua.
 
 1. Validasi kasir, produk aktif, qty, diskon, metode bayar, idempotency key.
 2. Kunci baris bahan yang dipakai resep (`lockForUpdate`).
-3. Hitung dari snapshot harga dan resep saat ini:
+3. Hitung dari snapshot harga, resep, dan pengaturan saat ini. Rumus lengkap: `.docs/formulas.md`.
+   - diskon transaksi dibagi proporsional ke item
    - diterima = (harga asli × qty) − diskon
    - HPP = jumlah (qty bahan terpakai × biaya rata-rata saat ini)
-   - alokasi marketing = harga asli × 15% × qty
-   - alokasi biaya lain = harga asli × 5% × qty
-   - alokasi biaya tetap = Rp1.760 × qty
+   - alokasi marketing = harga asli × persen marketing × qty
+   - alokasi biaya lain = harga asli × persen biaya lain × qty
+   - alokasi biaya tetap = biaya tetap per cup × qty
    - estimasi sisa margin = (harga asli × qty) − HPP − ketiga alokasi
 4. Simpan `sales`, `sale_items`, `sale_item_recipes`.
-5. Kurangi stok sesuai resep; tulis `stock_movements` jenis `sale`.
+5. Kurangi stok sesuai resep; tulis `stock_movements` jenis `sale`. Jika stok jadi minus, tetap commit dan tampilkan peringatan.
 6. Tulis `allocation_entries`.
 7. Tulis `finance_transactions` pendapatan + mutasi akun.
 8. Commit. Dashboard membaca angka dari catatan ini, bukan dari cache contoh.
@@ -170,9 +184,7 @@ Diskon tidak mengurangi alokasi. Diskon memotong anggaran marketing:
 
 contoh harga Rp15.000, diskon 50%, bayar Rp7.500 → alokasi marketing tetap Rp2.250, perubahan saldo marketing = 2.250 − 7.500 = −5.250.
 
-Void/refund: jangan hapus sale. Tandai status, kembalikan stok, balik alokasi, balik keuangan, tautkan dokumen pembalik.
-
-Stok tidak cukup: tolak penjualan. Kasir tidak boleh membuat stok bahan negatif.
+Void/refund: jangan hapus sale. Tandai status, balik alokasi, balik keuangan, tautkan dokumen pembalik. Saat void, pemilik memilih: stok dikembalikan, atau dicatat waste jika minuman sudah dibuat.
 
 ## 7. Logika laporan
 
@@ -243,7 +255,7 @@ Uji wajib sebelum dianggap selesai: penjualan standar, penjualan diskon, pembeli
 1. Kode jelas, batas layer tegas: Request → Controller → Action → Model.
 2. Validasi semua input di server.
 3. Ikuti penamaan dan struktur folder yang sudah ada.
-4. Uang integer. Bahan decimal. Jangan hitung uang di frontend sebagai sumber kebenaran.
+4. Uang dan bahan `DECIMAL(19,4)`. Jangan pakai float. Jangan hitung uang di frontend sebagai sumber kebenaran.
 5. Transaksi penjualan, void, pembelian, dan penyesuaian stok selalu atomik.
 6. Jangan hapus diam-diam catatan keuangan atau penjualan yang sudah selesai.
 7. Jangan taruh rahasia di frontend. Jangan buat endpoint bisnis tanpa auth.

@@ -187,7 +187,7 @@ Catatan:
 
 Urutan tetap: Dashboard, POS, Produk dan Resep, Inventaris, Alokasi Anggaran, Keuangan, Analitik, Laporan dan Ekspor, Pengaturan.
 
-Kasir hanya melihat POS dan profil, dan masuk ke POS setelah login. Pemilik melihat semua menu dan masuk ke Dashboard. Target sentuh minimal 44px.
+Kasir hanya melihat POS dan profil, dan masuk ke POS setelah login. Staf melihat Inventaris dan profil, dan masuk ke Inventaris setelah login. Pemilik melihat semua menu dan masuk ke Dashboard. Target sentuh minimal 44px.
 
 ## 7. POS kasir
 
@@ -203,7 +203,7 @@ Kasir hanya melihat POS dan profil, dan masuk ke POS setelah login. Pemilik meli
 - Uang berformat Rupiah, `tabular-nums`, rata kanan di tabel.
 - Tiga kartu terpisah: Marketing, Biaya Lain, Biaya Tetap, masing-masing dengan mode **Terkumpul / Terpakai / Saldo**.
 - Saldo negatif: angka `text-destructive`, tanda minus jelas, plus `Alert` di kartu. Di mode gelap, cek kontrasnya.
-- Stok menipis: badge `warning`. Stok habis atau penjualan ditolak: `destructive`.
+- Stok menipis: badge `warning`. Stok habis atau minus: badge `destructive` plus peringatan; penjualan tetap boleh.
 - Estimasi sisa margin dan laba operasional aktual tampil sebagai dua angka terpisah dengan label berbeda.
 
 ## 9. Filter, tabel, grafik
