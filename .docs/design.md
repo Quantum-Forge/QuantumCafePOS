@@ -6,9 +6,11 @@
 
 Rapi, padat informasi, terpercaya. Cocok untuk dashboard dan tool bisnis.
 
-- Mode tema: **Light**
+- Mode tema: **Light** (default UI bisnis). Jika mode gelap starter masih aktif, token harus tetap kontras.
 - Font heading: **IBM Plex Sans**, font body: **IBM Plex Sans** (Google Fonts)
 - Radius dasar: **6px**
+- Prioritas UX dari PRD: kasir cepat, angka keuangan jelas, inventaris mudah dipantau, filter laporan mudah, tabel mudah dibaca, navigasi intuitif, responsif di ponsel dan tablet.
+- Jangan korbankan kemudahan pakai demi dekorasi.
 
 ## 2. Warna
 
@@ -55,7 +57,8 @@ Di mobile, turunkan Display ke 36px dan H1 ke 30px.
 - Spacing kelipatan 4px: 4, 8, 12, 16, 24, 32, 48, 64.
 - Radius: `6px` untuk tombol, input, kartu; `9999px` untuk badge/avatar.
 - Elevasi: maksimal 2 level shadow (kartu, lalu modal/dropdown). Utamakan border `neutral-200` daripada shadow.
-- Lebar konten maksimal 1200px; area baca teks panjang maksimal 70 karakter per baris.
+- Lebar konten laporan/pengaturan maksimal 1200px; area baca teks panjang maksimal 70 karakter per baris.
+- Halaman POS memakai lebar penuh area kerja. Jangan kunci POS ke 1200px.
 
 ## 5. Komponen
 
@@ -64,7 +67,7 @@ Di mobile, turunkan Display ke 36px dan H1 ke 30px.
 - **Button outline**: border 1px `primary-500`, teks `primary-600`, bg transparan.
 - **Button destructive**: bg `danger`, teks putih. Wajib ada konfirmasi untuk aksi hapus.
 - **Input**: tinggi 40px, border `neutral-300`, fokus ring 2px `primary-500`, label di atas field, pesan error `danger` di bawah field.
-- **Card**: bg putih (light) / `neutral-900` (dark), border `neutral-200` / `neutral-800`, padding 16–24px.
+- **Card**: bg putih, border `neutral-200`, padding 16–24px. Mode gelap jika dipakai: bg `neutral-900`, border `neutral-800`.
 - **Navigasi**: item aktif pakai `primary-500` (ikon/teks atau pill bg `primary-50`), item lain `neutral-500`.
 - **State wajib**: setiap komponen interaktif punya hover, focus-visible, disabled, dan loading. Setiap list punya empty state.
 
@@ -128,3 +131,54 @@ Tailwind CSS v4: taruh di CSS utama, lalu kelas seperti `bg-primary-500`, `text-
 ```
 
 Tailwind v3 atau framework lain: petakan nama token yang sama di config tema.
+
+## 8. Navigasi
+
+Sembilan menu utama, urutan tetap:
+
+1. Dashboard
+2. POS
+3. Produk dan Resep
+4. Inventaris
+5. Alokasi Anggaran
+6. Keuangan
+7. Analitik
+8. Laporan dan Ekspor
+9. Pengaturan
+
+Kasir hanya melihat POS, plus tautan profil. Pemilik melihat semua menu. Item aktif memakai `primary-500`. Ikon Lucide 16/20/24px. Setelah login, kasir masuk POS; pemilik masuk Dashboard.
+
+Di ponsel, navigasi jadi drawer. Target sentuh minimal 44px.
+
+## 9. POS kasir
+
+Layar kasir dioptimalkan untuk tablet dan desktop, tetap bisa dipakai di ponsel.
+
+- Kiri/atas: cari nama atau kategori, grid produk aktif (nama, harga, gambar jika ada).
+- Kanan/bawah: keranjang, qty, diskon, metode bayar Tunai / QRIS / Transfer Bank, total diterima, tombol selesaikan.
+- Satu transaksi selesai menampilkan struk. Ada akses ke riwayat penjualan.
+- Tombol utama tinggi 44px di mobile. Aksi selesai tidak boleh dobel-submit: tombol loading lalu disabled sampai respons datang.
+- Qty memakai stepper besar. Diskon terlihat sebagai potongan, total diterima tetap angka paling menonjol.
+- Error stok atau validasi tampil di dekat aksi, warna `danger`, bukan hanya toast.
+
+## 10. Angka, kartu, dan status
+
+- Semua uang: format Rupiah, rata kanan di tabel, `font-variant-numeric: tabular-nums`.
+- Kartu keuangan: label, nilai saat ini, konteks historis singkat.
+- Tiga kartu anggaran terpisah: Marketing, Biaya Lain, Biaya Tetap. Masing-masing punya pengganti mode **Terkumpul / Terpakai / Saldo**.
+- Saldo negatif: teks dan angka `danger`, plus peringatan visual di kartu. Jangan samarkan minus.
+- Stok menipis: badge `warning`. Stok habis atau penjualan ditolak: `danger`.
+- Estimasi sisa margin dan laba operasional aktual ditampilkan sebagai dua angka berbeda, dengan label yang tidak tertukar.
+
+## 11. Filter, tabel, grafik
+
+- Filter periode di laporan: hari ini, kemarin, minggu ini, bulan ini, bulan lalu, tahun ini, tahun lalu, rentang kustom, sepanjang waktu.
+- Filter yang sama dipakai di penjualan, alokasi, HPP, laba, inventaris, dan peringkat produk.
+- Tabel: header sticky, angka rata kanan, empty state, loading skeleton.
+- Grafik hanya jika membantu tren penjualan, pendapatan, alokasi vs pengeluaran marketing, performa produk, beban operasional, profitabilitas. Jika tabel lebih jelas, pakai tabel.
+
+## 12. Inventaris dan form padat
+
+- Ringkasan stok: nama bahan, stok saat ini, satuan, status menipis.
+- Form pembelian, waste, penyesuaian, dan opname: label di atas field, alasan wajib untuk waste/penyesuaian/selisih opname.
+- Jangan samakan selisih opname dengan waste di UI. Tampilkan kolom penjelasan terpisah.
