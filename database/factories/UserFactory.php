@@ -26,7 +26,7 @@ class UserFactory extends Factory
             'outlet_id' => Outlet::factory(),
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'role' => 'Pemilik',
+            'role' => PermissionCatalog::SUPER_ADMIN,
             'is_active' => true,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
@@ -65,10 +65,10 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function pemilik(): static
+    public function superAdmin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'role' => 'Pemilik',
+            'role' => PermissionCatalog::SUPER_ADMIN,
         ]);
     }
 

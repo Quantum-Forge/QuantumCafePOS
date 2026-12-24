@@ -8,7 +8,9 @@ use Spatie\Permission\PermissionRegistrar;
 
 class PermissionCatalog
 {
-    public const SYSTEM_ROLES = ['Pemilik', 'Kasir', 'Staf'];
+    public const SUPER_ADMIN = 'Super Admin';
+
+    public const SYSTEM_ROLES = [self::SUPER_ADMIN, 'Kasir', 'Staf'];
 
     /**
      * @return list<array{key: string, label: string, permissions: list<array{name: string, action: string, label: string}>}>
@@ -114,7 +116,7 @@ class PermissionCatalog
     public static function defaultsFor(string $role): array
     {
         return match ($role) {
-            'Pemilik' => self::all(),
+            self::SUPER_ADMIN => self::all(),
             'Kasir' => [
                 'pos.access',
                 'pos.create',

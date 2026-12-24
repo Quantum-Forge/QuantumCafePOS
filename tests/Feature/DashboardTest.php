@@ -7,8 +7,8 @@ test('guests are redirected to the login page', function () {
     $response->assertRedirect(route('login'));
 });
 
-test('authenticated owners can visit the dashboard', function () {
-    $user = User::factory()->pemilik()->create();
+test('authenticated super admins can visit the dashboard', function () {
+    $user = User::factory()->superAdmin()->create();
     $this->actingAs($user);
 
     $response = $this->get(route('dashboard'));

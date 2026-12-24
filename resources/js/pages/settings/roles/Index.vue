@@ -22,7 +22,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { useCan } from '@/composables/useCan';
+import { SUPER_ADMIN_ROLE } from '@/lib/permission';
 
 type RoleRow = {
     id: number;
@@ -35,7 +35,6 @@ defineProps<{
     roles: RoleRow[];
 }>();
 
-const { can } = useCan();
 const deleting = ref<RoleRow | null>(null);
 
 function confirmDelete(): void {
@@ -75,7 +74,7 @@ defineOptions({
                     pengguna.
                 </p>
             </div>
-            <Button v-if="can('role-management.create')" as-child>
+            <Button v-permission="'role-management.create'" as-child>
                 <Link href="/settings/roles/create">Tambah role</Link>
             </Button>
         </div>
@@ -105,7 +104,7 @@ defineOptions({
                         <TableCell class="text-right">
                             <div class="flex justify-end gap-2">
                                 <Button
-                                    v-if="role.name === 'Pemilik'"
+                                    v-if="role.name === SUPER_ADMIN_ROLE"
                                     variant="outline"
                                     size="sm"
                                     as-child
@@ -115,7 +114,8 @@ defineOptions({
                                     </Link>
                                 </Button>
                                 <Button
-                                    v-else-if="can('role-management.edit')"
+                                    v-else
+                                    v-permission="'role-management.edit'"
                                     variant="outline"
                                     size="sm"
                                     as-child
@@ -125,10 +125,8 @@ defineOptions({
                                     </Link>
                                 </Button>
                                 <Button
-                                    v-if="
-                                        can('role-management.delete') &&
-                                        !role.is_system
-                                    "
+                                    v-if="!role.is_system"
+                                    v-permission="'role-management.delete'"
                                     variant="destructive"
                                     size="sm"
                                     @click="deleting = role"

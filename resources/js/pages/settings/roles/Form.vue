@@ -60,7 +60,7 @@ defineOptions({
 <template>
     <Head
         :title="
-            locked ? 'Lihat role Pemilik' : isEdit ? 'Ubah role' : 'Tambah role'
+            locked ? 'Lihat role Super Admin' : isEdit ? 'Ubah role' : 'Tambah role'
         "
     />
 
@@ -69,7 +69,7 @@ defineOptions({
             <h1 class="text-[22px] leading-[30px] font-semibold tracking-tight">
                 {{
                     locked
-                        ? 'Lihat role Pemilik'
+                        ? 'Lihat role Super Admin'
                         : isEdit
                           ? 'Ubah role'
                           : 'Tambah role'

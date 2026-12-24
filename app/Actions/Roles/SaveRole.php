@@ -2,6 +2,7 @@
 
 namespace App\Actions\Roles;
 
+use App\Support\PermissionCatalog;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -13,9 +14,9 @@ class SaveRole
      */
     public function handle(array $data, ?Role $role = null): Role
     {
-        if ($role !== null && $role->name === 'Pemilik') {
+        if ($role !== null && $role->name === PermissionCatalog::SUPER_ADMIN) {
             throw ValidationException::withMessages([
-                'name' => 'Role Pemilik tidak dapat diubah.',
+                'name' => 'Role Super Admin tidak dapat diubah.',
             ]);
         }
 

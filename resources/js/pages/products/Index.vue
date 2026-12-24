@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
-import { useCan } from '@/composables/useCan';
-
-const { can } = useCan();
 
 defineOptions({
     layout: {
@@ -25,10 +22,14 @@ defineOptions({
                 </p>
             </div>
             <div class="flex gap-2">
-                <Button v-if="can('products.create')" as-child>
+                <Button v-permission="'products.create'" as-child>
                     <Link href="/products/create">Tambah produk</Link>
                 </Button>
-                <Button v-if="can('products.edit')" variant="outline" as-child>
+                <Button
+                    v-permission="'products.edit'"
+                    variant="outline"
+                    as-child
+                >
                     <Link href="/products/edit">Ubah produk</Link>
                 </Button>
             </div>

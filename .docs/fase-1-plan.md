@@ -14,11 +14,11 @@ Stack UI tetap Inertia + Vue + shadcn-vue. Jangan bawa Vuetify, Pinia, atau Sanc
 | `access` | tampil menu | tampil menu sidebar |
 | Seeder | daftar modul = sumber kebenaran; permission yatim dihapus | sama |
 | User | `HasRoles` + append `permission_list` | sama |
-| Kolom role | `users.role` string = nama role | sama: `Pemilik` / `Kasir` / `Staf` / role kustom |
+| Kolom role | `users.role` string = nama role | sama: `Super Admin` / `Kasir` / `Staf` / role kustom |
 | Izin efektif | `syncRoles([])` lalu `syncPermissions` ke user | sama. Role = template. Izin jalan = permission user |
-| Super Admin | `Gate::before` lolos semua ability | `users.role === 'Pemilik'` lolos semua ability. Jangan `hasRole()`, karena role Spatie dikosongkan |
+| Super Admin | `Gate::before` lolos semua ability | `users.role === 'Super Admin'` lolos semua ability. Jangan `hasRole()`, karena role Spatie dikosongkan |
 | Frontend | `permission_list` dicek `hasPermission` | share lewat Inertia `auth.permissions` |
-| Directive | `v-permission` sembunyi atau disable | composable `can()` + `v-if`; tombol tanpa izin tidak dirender |
+| Directive | `v-permission` sembunyi atau disable | `v-permission` sembunyi default, modifier `.disable`; `can()` untuk filter data/menu |
 | Sidebar | item punya `permissions: ['….access']` | sama di `AppSidebar` |
 | UI role | `PermissionTable`: switch modul, lalu switch aksi; nested parent/child | komponen shadcn, perilaku sama |
 | UI user | pilih role, centang permission sendiri | sama |
@@ -34,7 +34,7 @@ Alur simpan user, sama able-pro:
 1. Simpan `users.role` = nama role yang dipilih.
 2. Jika role diisi: `$user->syncRoles([])`.
 3. `$user->syncPermissions($permissions)` dari form.
-4. Pilih role di UI mengisi default permission dari template role. Pemilik boleh ubah centang per user sebelum simpan.
+4. Pilih role di UI mengisi default permission dari template role. Super Admin boleh ubah centang per user sebelum simpan.
 5. Ubah permission role tidak menimpa user lama otomatis. User yang sudah ada tetap pakai permission yang nempel di akunnya, sampai diedit.
 
 Hitung `users_count` role: `User::where('role', $role->name)`. Hapus role ditolak jika masih dipakai.
@@ -45,15 +45,15 @@ Urutan kerja:
 
 1. `composer require spatie/laravel-permission`, publish migration + config.
 2. User: `HasRoles`, `outlet_id`, `role` string, `is_active`. Append `permission_list`.
-3. Matikan `Features::registration()`. Akun dibuat Pemilik.
+3. Matikan `Features::registration()`. Akun dibuat Super Admin.
 4. Seed outlet GAICHA, timezone `Asia/Jakarta`, locale `id`.
-5. `RolePermissionSeeder` + tiga role sistem: Pemilik, Kasir, Staf. Seed user awal: `role` + `syncPermissions` dari template.
-6. `Gate::before`: `users.role === 'Pemilik'` → true.
+5. `RolePermissionSeeder` + tiga role sistem: Super Admin, Kasir, Staf. Seed user awal: `role` + `syncPermissions` dari template.
+6. `Gate::before`: `users.role === 'Super Admin'` → true.
 7. Middleware alias Spatie. Setiap route bisnis pakai `permission:…`. Cek ability memakai permission user, bukan role Spatie.
 8. Share `auth.permissions` dan `auth.role` di `HandleInertiaRequests`.
-9. Redirect setelah login: Kasir → POS, Staf → Inventaris, Pemilik → Dashboard.
+9. Redirect setelah login: Kasir → POS, Staf → Inventaris, Super Admin → Dashboard.
 10. Halaman Pengaturan: User (pilih role + tabel permission) dan Role & Permission, hanya jika `user-management.access` / `role-management.access`.
-11. Tes Pest: Kasir tidak bisa buka produk kelola; Staf tidak bisa POS; Pemilik bisa semua; user Kasir yang permission `products.edit` dicentang bisa edit produk; request tanpa permission = 403; registrasi 404.
+11. Tes Pest: Kasir tidak bisa buka produk kelola; Staf tidak bisa POS; Super Admin bisa semua; user Kasir yang permission `products.edit` dicentang bisa edit produk; request tanpa permission = 403; registrasi 404.
 
 Login, 2FA, passkey starter tetap.
 
@@ -102,7 +102,7 @@ Void/refund = Fase 2 (`pos.void` nanti).
 
 ### Default role
 
-| Permission | Kasir | Staf | Pemilik |
+| Permission | Kasir | Staf | Super Admin |
 | --- | --- | --- | --- |
 | dashboard.access | | | ya |
 | pos.access / create / read | ya | | ya |
@@ -116,7 +116,7 @@ Void/refund = Fase 2 (`pos.void` nanti).
 | settings.access / edit | | | ya |
 | audit.access | | | ya |
 
-Tabel di atas = template awal role. Setelah user dibuat, izin yang berlaku adalah permission yang nempel di user. Pemilik boleh mengubah template Kasir/Staf dan boleh override permission per user. Role Pemilik tidak diedit dan tidak dihapus.
+Tabel di atas = template awal role. Setelah user dibuat, izin yang berlaku adalah permission yang nempel di user. Super Admin boleh mengubah template Kasir/Staf dan boleh override permission per user. Role Super Admin tidak diedit dan tidak dihapus.
 
 ## 4. T1.2 Pengaturan bisnis
 

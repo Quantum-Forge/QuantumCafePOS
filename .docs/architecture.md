@@ -44,7 +44,7 @@ Jangan bangun asisten AI di dalam aplikasi. Jangan buka data bisnis lewat endpoi
 
 Keputusan kerja Fase 0 (Q1–Q8). Pemilik boleh mengubah sebelum tugas terkait dikerjakan.
 
-- Pengguna: **Pemilik**, **Kasir**, **Staf** (Q6).
+- Pengguna: **Super Admin**, **Kasir**, **Staf** (Q6).
 - Diskon per item dan per transaksi. Diskon transaksi dibagi proporsional ke item (Q1).
 - Stok tidak cukup: penjualan tetap boleh, stok boleh minus, UI memberi peringatan (Q2).
 - Void: pilih kembalikan stok atau catat waste (Q3).
@@ -62,9 +62,9 @@ Keputusan kerja Fase 0 (Q1–Q8). Pemilik boleh mengubah sebelum tugas terkait d
 
 Registrasi publik dimatikan. Akun dibuat oleh pemilik.
 
-Paket: `spatie/laravel-permission`. Nama permission `{module}.{action}`. Role adalah template. Saat user disimpan: `users.role` diisi, `syncRoles([])`, `syncPermissions(...)`. Cek akses memakai permission user. Pemilik lolos semua ability. Setiap route bisnis dicek di server. Detail: `.docs/fase-1-plan.md`.
+Paket: `spatie/laravel-permission`. Nama permission `{module}.{action}`. Role adalah template. Saat user disimpan: `users.role` diisi, `syncRoles([])`, `syncPermissions(...)`. Cek akses memakai permission user. Super Admin lolos semua ability. Setiap route bisnis dicek di server. Detail: `.docs/fase-1-plan.md`.
 
-| Modul | Kasir | Staf | Pemilik |
+| Modul | Kasir | Staf | Super Admin |
 | --- | --- | --- | --- |
 | POS, struk, riwayat penjualan | ya | tidak | ya |
 | Void/refund | tidak | tidak | ya |
@@ -78,7 +78,7 @@ Paket: `spatie/laravel-permission`. Nama permission `{module}.{action}`. Role ad
 | Pengaturan bisnis & user | tidak | tidak | ya |
 | Pengaturan profil sendiri | ya | ya | ya |
 
-Kasir yang login masuk ke POS. Staf masuk ke Inventaris. Pemilik masuk ke Dashboard hari ini.
+Kasir yang login masuk ke POS. Staf masuk ke Inventaris. Super Admin masuk ke Dashboard hari ini.
 
 ## 5. Arsitektur data
 

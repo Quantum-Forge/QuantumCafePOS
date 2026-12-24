@@ -11,8 +11,6 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { useCan } from '@/composables/useCan';
-
 type ManagedUser = {
     id: number;
     name: string;
@@ -24,8 +22,6 @@ type ManagedUser = {
 defineProps<{
     users: ManagedUser[];
 }>();
-
-const { can } = useCan();
 
 defineOptions({
     layout: {
@@ -51,7 +47,7 @@ defineOptions({
                     Akun dibuat di sini. Registrasi publik dinonaktifkan.
                 </p>
             </div>
-            <Button v-if="can('user-management.create')" as-child>
+            <Button v-permission="'user-management.create'" as-child>
                 <Link href="/settings/users/create">Tambah pengguna</Link>
             </Button>
         </div>
@@ -87,7 +83,7 @@ defineOptions({
                         </TableCell>
                         <TableCell class="text-right">
                             <Button
-                                v-if="can('user-management.edit')"
+                                v-permission="'user-management.edit'"
                                 variant="outline"
                                 size="sm"
                                 as-child

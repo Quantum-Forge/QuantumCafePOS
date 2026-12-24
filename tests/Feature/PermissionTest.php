@@ -19,8 +19,8 @@ test('staff cannot open pos', function () {
         ->assertForbidden();
 });
 
-test('owners can open every phase 1 screen', function (string $route) {
-    $user = User::factory()->pemilik()->create();
+test('super admins can open every phase 1 screen', function (string $route) {
+    $user = User::factory()->superAdmin()->create();
 
     $this->actingAs($user)
         ->get(route($route))
@@ -82,10 +82,10 @@ test('inactive users cannot login', function () {
     $this->assertGuest();
 });
 
-test('owner can create a cashier with template permissions', function () {
-    $owner = User::factory()->pemilik()->create();
+test('super admin can create a cashier with template permissions', function () {
+    $superAdmin = User::factory()->superAdmin()->create();
 
-    $this->actingAs($owner)
+    $this->actingAs($superAdmin)
         ->post(route('users.store'), [
             'name' => 'Kasir Baru',
             'email' => 'kasir.baru@gaicha.test',

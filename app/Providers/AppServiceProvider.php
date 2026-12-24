@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
 
         Gate::before(function (?User $user, string $ability): ?bool {
-            if ($user?->isOwner()) {
+            if ($user?->isSuperAdmin()) {
                 return true;
             }
 

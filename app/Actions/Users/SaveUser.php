@@ -24,23 +24,23 @@ class SaveUser
                 ]);
             }
 
-            if (! $isNew && $user->isOwner() && $data['is_active'] === false) {
-                $otherActiveOwners = User::query()
-                    ->where('role', 'Pemilik')
+            if (! $isNew && $user->isSuperAdmin() && $data['is_active'] === false) {
+                $otherActiveSuperAdmins = User::query()
+                    ->where('role', PermissionCatalog::SUPER_ADMIN)
                     ->where('is_active', true)
                     ->whereKeyNot($user->id)
                     ->exists();
 
-                if (! $otherActiveOwners) {
+                if (! $otherActiveSuperAdmins) {
                     throw ValidationException::withMessages([
-                        'is_active' => 'Pemilik aktif terakhir tidak dapat dinonaktifkan.',
+                        'is_active' => 'Super Admin aktif terakhir tidak dapat dinonaktifkan.',
                     ]);
                 }
             }
 
-            if ($data['role'] === 'Pemilik' && ! $actor->isOwner()) {
+            if ($data['role'] === PermissionCatalog::SUPER_ADMIN && ! $actor->isSuperAdmin()) {
                 throw ValidationException::withMessages([
-                    'role' => 'Hanya Pemilik yang dapat menetapkan role Pemilik.',
+                    'role' => 'Hanya Super Admin yang dapat menetapkan role Super Admin.',
                 ]);
             }
 
@@ -64,7 +64,7 @@ class SaveUser
 
             $user->syncRoles([]);
             $user->syncPermissions(
-                $data['role'] === 'Pemilik' ? PermissionCatalog::all() : $data['permissions'],
+                $data['role'] === PermissionCatalog::SUPER_ADMIN ? PermissionCatalog::all() : $data['permissions'],
             );
 
             return $user->refresh();

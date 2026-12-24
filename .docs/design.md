@@ -187,7 +187,7 @@ Catatan:
 
 Urutan tetap: Dashboard, POS, Produk dan Resep, Inventaris, Alokasi Anggaran, Keuangan, Analitik, Laporan dan Ekspor, Pengaturan.
 
-Kasir hanya melihat POS dan profil, dan masuk ke POS setelah login. Staf melihat Inventaris dan profil, dan masuk ke Inventaris setelah login. Pemilik melihat semua menu dan masuk ke Dashboard. Target sentuh minimal 44px.
+Kasir hanya melihat POS dan profil, dan masuk ke POS setelah login. Staf melihat Inventaris dan profil, dan masuk ke Inventaris setelah login. Super Admin melihat semua menu dan masuk ke Dashboard. Target sentuh minimal 44px.
 
 ## 7. POS kasir
 

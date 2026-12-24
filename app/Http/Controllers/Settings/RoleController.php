@@ -54,9 +54,9 @@ class RoleController extends Controller
 
     public function edit(Role $role): Response
     {
-        abort_unless(auth()->user()?->can('role-management.edit') || $role->name === 'Pemilik', 403);
+        abort_unless(auth()->user()?->can('role-management.edit') || $role->name === PermissionCatalog::SUPER_ADMIN, 403);
 
-        if ($role->name === 'Pemilik') {
+        if ($role->name === PermissionCatalog::SUPER_ADMIN) {
             abort_unless(auth()->user()?->can('role-management.access'), 403);
         } else {
             abort_unless(auth()->user()?->can('role-management.edit'), 403);
@@ -69,7 +69,7 @@ class RoleController extends Controller
                 'name' => $role->name,
                 'permissions' => $role->permissions->pluck('name')->values(),
                 'is_system' => PermissionCatalog::isSystemRole($role->name),
-                'locked' => $role->name === 'Pemilik',
+                'locked' => $role->name === PermissionCatalog::SUPER_ADMIN,
             ],
         ]);
     }

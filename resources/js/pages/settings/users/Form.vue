@@ -27,6 +27,7 @@ import {
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Spinner } from '@/components/ui/spinner';
+import { SUPER_ADMIN_ROLE } from '@/lib/permission';
 
 type RoleOption = {
     id: number;
@@ -64,7 +65,7 @@ const form = useForm({
     permissions: [...(props.managedUser?.permissions ?? [])],
 });
 
-const lockedOwner = computed(() => form.role === 'Pemilik');
+const lockedSuperAdmin = computed(() => form.role === SUPER_ADMIN_ROLE);
 
 function permissionsForRole(roleName: string): string[] {
     return [...(props.roles.find((role) => role.name === roleName)?.permissions ?? [])];
@@ -107,8 +108,8 @@ function cancelRoleChange(): void {
 watch(
     () => form.role,
     (role) => {
-        if (role === 'Pemilik') {
-            form.permissions = permissionsForRole('Pemilik');
+        if (role === SUPER_ADMIN_ROLE) {
+            form.permissions = permissionsForRole(SUPER_ADMIN_ROLE);
         }
     },
 );
@@ -215,7 +216,7 @@ defineOptions({
             <PermissionTable
                 v-model="form.permissions"
                 :modules="modules"
-                :disabled="lockedOwner"
+                :disabled="lockedSuperAdmin"
             />
             <InputError :message="form.errors.permissions" />
         </div>

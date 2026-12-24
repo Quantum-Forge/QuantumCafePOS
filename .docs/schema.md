@@ -35,7 +35,7 @@ Tambah:
 | Kolom | Tipe | Catatan |
 | --- | --- | --- |
 | outlet_id | FK outlets | Wajib setelah seed |
-| role | string | Nama role, contoh `Pemilik`, `Kasir`, `Staf`. Bukan enum. |
+| role | string | Nama role, contoh `Super Admin`, `Kasir`, `Staf`. Bukan enum. |
 | is_active | bool | Default true |
 
 Registrasi publik dimatikan. Akun dibuat pemilik.

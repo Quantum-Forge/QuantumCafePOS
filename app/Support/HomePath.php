@@ -12,7 +12,7 @@ class HomePath
             return '/login';
         }
 
-        if ($user->role === 'Pemilik' || $user->can('dashboard.access')) {
+        if ($user->isSuperAdmin() || $user->can('dashboard.access')) {
             return '/dashboard';
         }
 

@@ -14,7 +14,7 @@ Keputusan kerja Fase 0, 24 Desember 2026. Mengikuti kolom usulan. Pemilik boleh 
 | Q3 | Saat void/refund, apakah stok dikembalikan? | Dipilih saat void: belum dibuat = kembali, sudah dibuat = waste | T2.6 |
 | Q4 | Kategori pengeluaran mana yang memotong Biaya Tetap dan mana Biaya Lain? | Gaji, listrik, sewa = Tetap; setiap kategori punya pemetaan yang bisa diatur | T2.4 |
 | Q5 | Aturan pembulatan rupiah untuk alokasi dan HPP? | Simpan 4 desimal, bulatkan saat ditampilkan | T0.3 |
-| Q6 | Peran pengguna apa saja? | Pemilik, Kasir, Staf | T1.1 |
+| Q6 | Peran pengguna apa saja? | Super Admin, Kasir, Staf | T1.1 |
 | Q7 | Pajak dan biaya pembayaran (mis. QRIS) dipakai sejak awal? | Sediakan pengaturan, default 0 | T2.5 |
 | Q8 | Kasir harus bisa jalan saat internet mati? | Tidak untuk versi awal | T0.1 |
 

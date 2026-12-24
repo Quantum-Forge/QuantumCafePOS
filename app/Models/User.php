@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PermissionCatalog;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -68,9 +69,9 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
         return $this->belongsTo(Outlet::class);
     }
 
-    public function isOwner(): bool
+    public function isSuperAdmin(): bool
     {
-        return $this->role === 'Pemilik';
+        return $this->role === PermissionCatalog::SUPER_ADMIN;
     }
 
     /**
