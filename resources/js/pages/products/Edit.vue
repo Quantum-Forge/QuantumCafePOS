@@ -10,7 +10,7 @@ defineOptions({
 
 <template>
     <Head title="Ubah produk" />
-    <div class="p-4">
+    <div>
         <h1 class="text-[22px] leading-[30px] font-semibold">Ubah produk</h1>
         <p class="mt-2 text-sm text-muted-foreground">
             Form ubah produk dikerjakan pada tugas berikutnya.

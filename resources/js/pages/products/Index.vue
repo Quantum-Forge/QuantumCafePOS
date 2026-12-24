@@ -11,7 +11,7 @@ defineOptions({
 
 <template>
     <Head title="Produk dan Resep" />
-    <div class="flex flex-col gap-4 p-4">
+    <div class="flex flex-col gap-4">
         <div class="flex items-start justify-between gap-4">
             <div>
                 <h1 class="text-[22px] leading-[30px] font-semibold">

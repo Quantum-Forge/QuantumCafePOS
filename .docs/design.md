@@ -161,13 +161,13 @@ Catatan:
 
 - Spacing kelipatan 4px. Radius 6px; badge dan avatar `rounded-full`.
 - Shadow maksimal 2 level (kartu, modal/dropdown). Utamakan `border`.
-- Laporan dan pengaturan `max-w-[1200px]`; POS lebar penuh.
+- Laporan, master, dan pengaturan `max-w-[1200px] px-4 py-6`; POS lebar penuh (`fullBleed`). Header aplikasi `h-14` selalu lebar penuh tanpa sidebar.
 
 ## 5. Peta komponen
 
 | Kebutuhan | Komponen shadcn |
 | --- | --- |
-| Navigasi | `Sidebar` (menjadi drawer di ponsel) |
+| Navigasi | Top bar `Button` ghost (`Sheet` di `<1024px`, `DropdownMenu` "Lainnya" bila >6 menu); sub-menu Pengaturan memakai tab horizontal |
 | Tombol | `Button`: default, secondary, outline, destructive, ghost |
 | Form | `Field`, `Input`, `Select`, `Textarea`, `Calendar` + `Popover` |
 | Kartu angka | `Card`, `Badge` |

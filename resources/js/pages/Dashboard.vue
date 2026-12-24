@@ -18,28 +18,26 @@ defineOptions({
 <template>
     <Head title="Dashboard" />
 
-    <div
-        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
-    >
+    <div class="flex flex-1 flex-col gap-4">
         <div class="grid auto-rows-min gap-4 md:grid-cols-3">
             <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
+                class="relative aspect-video overflow-hidden rounded-md border bg-card"
             >
                 <PlaceholderPattern />
             </div>
             <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
+                class="relative aspect-video overflow-hidden rounded-md border bg-card"
             >
                 <PlaceholderPattern />
             </div>
             <div
-                class="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border"
+                class="relative aspect-video overflow-hidden rounded-md border bg-card"
             >
                 <PlaceholderPattern />
             </div>
         </div>
         <div
-            class="relative min-h-[100vh] flex-1 rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border"
+            class="relative min-h-[60vh] flex-1 rounded-md border bg-card md:min-h-80"
         >
             <PlaceholderPattern />
         </div>

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
 import { cn } from "@/lib/utils"
-import { Input } from '@/components/ui/input'
 
 const props = defineProps<{
   class?: HTMLAttributes["class"]
@@ -9,14 +8,13 @@ const props = defineProps<{
 </script>
 
 <template>
-  <Input
-    data-slot="sidebar-input"
-    data-sidebar="input"
+  <div
+    data-slot="empty-header"
     :class="cn(
-      'bg-background h-8 w-full shadow-none',
+      'flex max-w-sm flex-col items-center gap-2 text-center',
       props.class,
     )"
   >
     <slot />
-  </Input>
+  </div>
 </template>

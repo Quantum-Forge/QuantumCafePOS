@@ -10,7 +10,7 @@ defineOptions({
 
 <template>
     <Head title="Inventaris" />
-    <div class="p-4">
+    <div>
         <h1 class="text-[22px] leading-[30px] font-semibold">Inventaris</h1>
         <p class="mt-2 text-sm text-muted-foreground">
             Layar inventaris dikerjakan pada tugas berikutnya.

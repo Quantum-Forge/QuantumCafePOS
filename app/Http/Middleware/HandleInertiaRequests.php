@@ -34,7 +34,6 @@ class HandleInertiaRequests extends Middleware
                     : ($user->isSuperAdmin() ? PermissionCatalog::all() : $user->permission_list),
                 'home' => HomePath::for($user),
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
 }

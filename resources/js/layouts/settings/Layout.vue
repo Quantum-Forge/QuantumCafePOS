@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import Heading from '@/components/Heading.vue';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { useCan } from '@/composables/useCan';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
 import type { NavItem } from '@/types';
-import { computed } from 'vue';
+
+defineOptions({
+    inheritAttrs: false,
+});
 
 const { can } = useCan();
+const { isCurrentOrParentUrl } = useCurrentUrl();
 
-const sidebarNavItems = computed<NavItem[]>(() => {
+const navItems = computed<NavItem[]>(() => {
     const items: NavItem[] = [
         { title: 'Profil', href: '/settings/profile' },
         { title: 'Keamanan', href: '/settings/security' },
@@ -28,45 +32,40 @@ const sidebarNavItems = computed<NavItem[]>(() => {
 
     return items;
 });
-
-const { isCurrentOrParentUrl } = useCurrentUrl();
 </script>
 
 <template>
-    <div class="mx-auto w-full max-w-[1200px] px-4 py-6">
+    <div class="space-y-6">
         <Heading
+            class="!mb-0"
             title="Pengaturan"
             description="Kelola profil, keamanan, dan akses pengguna."
         />
 
-        <div class="flex flex-col gap-6 lg:flex-row lg:gap-12">
-            <aside class="w-full lg:w-48">
-                <nav
-                    class="flex flex-col gap-1"
-                    aria-label="Pengaturan"
+        <nav
+            aria-label="Pengaturan"
+            class="flex [scrollbar-width:none] gap-1 overflow-x-auto border-b"
+        >
+            <Button
+                v-for="item in navItems"
+                :key="toUrl(item.href)"
+                variant="ghost"
+                class="h-11 shrink-0 rounded-none border-b-2 border-transparent px-3 text-muted-foreground aria-[current=page]:border-primary aria-[current=page]:font-semibold aria-[current=page]:text-foreground lg:h-10"
+                as-child
+            >
+                <Link
+                    :href="item.href"
+                    :aria-current="
+                        isCurrentOrParentUrl(item.href) ? 'page' : undefined
+                    "
                 >
-                    <Button
-                        v-for="item in sidebarNavItems"
-                        :key="toUrl(item.href)"
-                        variant="ghost"
-                        :class="[
-                            'h-11 w-full justify-start md:h-10',
-                            { 'bg-muted': isCurrentOrParentUrl(item.href) },
-                        ]"
-                        as-child
-                    >
-                        <Link :href="item.href">
-                            {{ item.title }}
-                        </Link>
-                    </Button>
-                </nav>
-            </aside>
+                    {{ item.title }}
+                </Link>
+            </Button>
+        </nav>
 
-            <Separator class="lg:hidden" />
-
-            <div class="min-w-0 flex-1">
-                <slot />
-            </div>
+        <div class="min-w-0">
+            <slot />
         </div>
     </div>
 </template>
