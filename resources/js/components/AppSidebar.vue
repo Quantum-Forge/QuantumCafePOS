@@ -1,8 +1,14 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { BookOpen, FolderGit2, LayoutGrid } from '@lucide/vue';
+import {
+    LayoutGrid,
+    Package,
+    Settings,
+    ShoppingCart,
+    Warehouse,
+} from '@lucide/vue';
+import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
-import NavFooter from '@/components/NavFooter.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import {
@@ -14,29 +20,57 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { useCan } from '@/composables/useCan';
 import type { NavItem } from '@/types';
+import { usePage } from '@inertiajs/vue3';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
+const { can } = useCan();
+const page = usePage();
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/vue-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#vue',
-        icon: BookOpen,
-    },
-];
+const mainNavItems = computed<NavItem[]>(() => {
+    const items: NavItem[] = [
+        {
+            title: 'Dashboard',
+            href: '/dashboard',
+            icon: LayoutGrid,
+            permissions: ['dashboard.access'],
+        },
+        {
+            title: 'POS',
+            href: '/pos',
+            icon: ShoppingCart,
+            permissions: ['pos.access'],
+        },
+        {
+            title: 'Produk dan Resep',
+            href: '/products',
+            icon: Package,
+            permissions: ['products.access'],
+        },
+        {
+            title: 'Inventaris',
+            href: '/inventory',
+            icon: Warehouse,
+            permissions: ['inventory.access'],
+        },
+        {
+            title: 'Pengaturan',
+            href: '/settings/profile',
+            icon: Settings,
+            permissions: [
+                'settings.access',
+                'user-management.access',
+                'role-management.access',
+            ],
+        },
+    ];
+
+    return items.filter(
+        (item) => !item.permissions || can(item.permissions),
+    );
+});
+
+const home = computed(() => page.props.auth.home || '/settings/profile');
 </script>
 
 <template>
@@ -45,7 +79,7 @@ const footerNavItems: NavItem[] = [
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="dashboard()">
+                        <Link :href="home">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
@@ -58,7 +92,6 @@ const footerNavItems: NavItem[] = [
         </SidebarContent>
 
         <SidebarFooter>
-            <NavFooter :items="footerNavItems" />
             <NavUser />
         </SidebarFooter>
     </Sidebar>

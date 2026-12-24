@@ -27,7 +27,7 @@ Keputusan kerja Fase 0, 24 Desember 2026. Mengikuti kolom usulan. Pemilik boleh 
 
 ## Fase 1: Fondasi, produk, POS, inventaris
 
-- [ ] T1.1 Autentikasi aman dan hak akses per peran
+- [x] T1.1 Autentikasi aman dan hak akses per peran
 - [ ] T1.2 Pengaturan: persentase alokasi, biaya tetap per cup, mata uang, zona waktu Asia/Jakarta (§2)
 - [ ] T1.3 Master bahan, satuan, dan konversi (l↔ml, kg↔g, satuan kustom) (§4)
 - [ ] T1.4 Produk dan resep: CRUD, SKU, kategori, gambar, status aktif (§3, §4)
