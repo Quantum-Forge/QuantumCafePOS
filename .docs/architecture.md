@@ -62,6 +62,8 @@ Keputusan kerja Fase 0 (Q1–Q8). Pemilik boleh mengubah sebelum tugas terkait d
 
 Registrasi publik dimatikan. Akun dibuat oleh pemilik.
 
+Paket: `spatie/laravel-permission`. Nama permission `{module}.{action}`. Role adalah template. Saat user disimpan: `users.role` diisi, `syncRoles([])`, `syncPermissions(...)`. Cek akses memakai permission user. Pemilik lolos semua ability. Setiap route bisnis dicek di server. Detail: `.docs/fase-1-plan.md`.
+
 | Modul | Kasir | Staf | Pemilik |
 | --- | --- | --- | --- |
 | POS, struk, riwayat penjualan | ya | tidak | ya |
@@ -85,7 +87,7 @@ Setiap tabel bisnis memakai `id`, `outlet_id`, `created_at`, `updated_at`. Trans
 ### 5.1 Master
 
 - `outlets` — satu baris awal GAICHA
-- `users` — tambah `role` (`owner`/`cashier`/`staff`), `outlet_id`, `is_active`
+- `users` — tambah `role` string (nama role), `outlet_id`, `is_active`. Izin efektif = permission Spatie yang nempel di user
 - `business_settings` — persen marketing, persen biaya lain, biaya tetap per cup, timezone, nama usaha
 - `units` — ml, liter, gram, kilogram, pcs, plus satuan kustom; simpan faktor ke satuan dasar
 - `categories`

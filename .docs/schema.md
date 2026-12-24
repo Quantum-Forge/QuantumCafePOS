@@ -35,10 +35,12 @@ Tambah:
 | Kolom | Tipe | Catatan |
 | --- | --- | --- |
 | outlet_id | FK outlets | Wajib setelah seed |
-| role | enum | `owner`, `cashier`, `staff` |
+| role | string | Nama role, contoh `Pemilik`, `Kasir`, `Staf`. Bukan enum. |
 | is_active | bool | Default true |
 
 Registrasi publik dimatikan. Akun dibuat pemilik.
+
+Tabel Spatie: `roles`, `permissions`, `model_has_permissions`, `model_has_roles`, `role_has_permissions`. User tidak di-assign role Spatie (`syncRoles([])`). Izin efektif ada di `model_has_permissions`. Role hanya template.
 
 ### `business_settings`
 
