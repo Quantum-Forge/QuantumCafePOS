@@ -115,6 +115,9 @@ const canFullscreen = computed(
         typeof document !== 'undefined' &&
         document.fullscreenEnabled,
 );
+const isPos = computed(
+    () => currentUrl.value === '/pos' || currentUrl.value.startsWith('/pos/'),
+);
 </script>
 
 <template>
@@ -234,7 +237,7 @@ const canFullscreen = computed(
             </div>
 
             <Button
-                v-if="canFullscreen"
+                v-if="canFullscreen && !isPos"
                 variant="ghost"
                 size="icon"
                 class="size-11 md:size-11"

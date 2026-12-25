@@ -77,7 +77,11 @@ function restoreFocus(event: Event) {
             >
                 {{ itemCount }} item
             </span>
-            <Button type="button" variant="ghost" class="h-11 px-3 md:h-11">
+            <Button
+                type="button"
+                variant="ghost"
+                class="h-11 cursor-pointer px-3 md:h-11"
+            >
                 <Percent />
                 Diskon
             </Button>
@@ -85,7 +89,7 @@ function restoreFocus(event: Event) {
                 type="button"
                 variant="ghost"
                 size="icon"
-                class="md:size-11"
+                class="cursor-pointer md:size-11"
                 aria-label="Kosongkan keranjang"
                 @click="openClear"
             >
@@ -116,7 +120,7 @@ function restoreFocus(event: Event) {
                         type="button"
                         variant="outline"
                         size="icon"
-                        class="md:size-11"
+                        class="cursor-pointer md:size-11"
                         :aria-label="`Kurangi jumlah ${line.name}`"
                         :disabled="line.qty <= 1"
                     >
@@ -132,7 +136,7 @@ function restoreFocus(event: Event) {
                         type="button"
                         variant="outline"
                         size="icon"
-                        class="md:size-11"
+                        class="cursor-pointer md:size-11"
                         :aria-label="`Tambah jumlah ${line.name}`"
                     >
                         <Plus />
@@ -144,7 +148,7 @@ function restoreFocus(event: Event) {
                         type="button"
                         variant="ghost"
                         size="icon"
-                        class="ml-auto md:size-11"
+                        class="ml-auto cursor-pointer md:size-11"
                         :aria-label="`Hapus ${line.name}`"
                     >
                         <X />
@@ -187,7 +191,7 @@ function restoreFocus(event: Event) {
                     v-for="method in paymentMethods"
                     :key="method.value"
                     :value="method.value"
-                    class="h-11 flex-auto px-2 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground md:max-lg:[&_svg]:hidden"
+                    class="h-11 flex-auto cursor-pointer px-2 data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground md:max-lg:[&_svg]:hidden"
                 >
                     <component :is="method.icon" />
                     {{ method.label }}
@@ -217,7 +221,7 @@ function restoreFocus(event: Event) {
                         :key="label"
                         type="button"
                         variant="outline"
-                        class="h-11 px-2 tabular-nums md:h-11"
+                        class="h-11 cursor-pointer px-2 tabular-nums md:h-11"
                     >
                         {{ label }}
                     </Button>
@@ -237,7 +241,7 @@ function restoreFocus(event: Event) {
 
             <Button
                 type="button"
-                class="h-12 w-full justify-between text-base md:h-12"
+                class="h-12 w-full cursor-pointer justify-between text-base md:h-12"
             >
                 <span>Bayar</span>
                 <span class="flex items-center gap-2 tabular-nums">
@@ -257,8 +261,11 @@ function restoreFocus(event: Event) {
                     </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                    <AlertDialogCancel>Batal</AlertDialogCancel>
+                    <AlertDialogCancel class="cursor-pointer">
+                        Batal
+                    </AlertDialogCancel>
                     <AlertDialogAction
+                        class="cursor-pointer"
                         :class="buttonVariants({ variant: 'destructive' })"
                     >
                         Kosongkan

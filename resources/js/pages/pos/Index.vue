@@ -1,8 +1,17 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
-import { Coffee, History, Leaf, ReceiptText, Search, X } from '@lucide/vue';
-import { useEventListener } from '@vueuse/core';
-import { ref, useTemplateRef } from 'vue';
+import {
+    Coffee,
+    History,
+    Leaf,
+    Maximize2,
+    Minimize2,
+    ReceiptText,
+    Search,
+    X,
+} from '@lucide/vue';
+import { useEventListener, useFullscreen } from '@vueuse/core';
+import { computed, ref, useTemplateRef } from 'vue';
 import CartPanel from '@/components/pos/CartPanel.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -166,6 +175,17 @@ const sections = categories.map((category) => ({
 
 const search = ref('');
 const searchInput = useTemplateRef<{ $el: HTMLInputElement }>('searchInput');
+const {
+    isSupported: fullscreenSupported,
+    isFullscreen,
+    toggle: toggleFullscreen,
+} = useFullscreen();
+const canFullscreen = computed(
+    () =>
+        fullscreenSupported.value &&
+        typeof document !== 'undefined' &&
+        document.fullscreenEnabled,
+);
 
 function productLabel(product: PosProduct) {
     const stock = {
@@ -204,37 +224,62 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 <div
                     class="shrink-0 space-y-3 border-b bg-card px-4 py-3 lg:px-6"
                 >
-                    <div class="relative w-full max-w-lg">
-                        <Search
-                            class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
-                        />
-                        <Input
-                            ref="searchInput"
-                            v-model="search"
-                            type="search"
-                            placeholder="Cari nama atau kode produk"
-                            aria-label="Cari produk"
-                            aria-keyshortcuts="/"
-                            autocomplete="off"
-                            class="h-11 bg-background pr-10 pl-9 md:h-11"
-                        />
-                        <kbd
-                            v-if="!search"
-                            class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-sm border bg-card px-1.5 font-sans text-sm text-muted-foreground lg:block"
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="relative w-full max-w-lg min-w-0 flex-1">
+                            <Search
+                                class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+                            />
+                            <Input
+                                ref="searchInput"
+                                v-model="search"
+                                type="search"
+                                placeholder="Cari nama atau kode produk"
+                                aria-label="Cari produk"
+                                aria-keyshortcuts="/"
+                                autocomplete="off"
+                                class="h-11 bg-background pr-10 pl-9 md:h-11"
+                            />
+                            <kbd
+                                v-if="!search"
+                                class="pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-sm border bg-card px-1.5 font-sans text-sm text-muted-foreground lg:block"
+                            >
+                                /
+                            </kbd>
+                        </div>
+                        <Button
+                            v-if="canFullscreen"
+                            type="button"
+                            variant="outline"
+                            class="h-11 shrink-0 cursor-pointer md:h-11"
+                            :aria-label="
+                                isFullscreen
+                                    ? 'Keluar layar penuh'
+                                    : 'Layar penuh'
+                            "
+                            :aria-pressed="isFullscreen"
+                            @click="toggleFullscreen"
                         >
-                            /
-                        </kbd>
+                            <Minimize2 v-if="isFullscreen" />
+                            <Maximize2 v-else />
+                            <span class="hidden sm:inline">
+                                {{
+                                    isFullscreen
+                                        ? 'Keluar layar penuh'
+                                        : 'Layar penuh'
+                                }}
+                            </span>
+                        </Button>
                     </div>
 
                     <div
-                        class="-mx-1 flex [scrollbar-width:none] gap-2 overflow-x-auto p-1"
+                        class="-mx-1 flex [scrollbar-width:none] gap-2 overflow-x-auto p-1 [&::-webkit-scrollbar]:hidden"
                     >
                         <button
                             v-for="category in ['Semua', ...categories]"
                             :key="category"
                             type="button"
                             :aria-pressed="activeCategory === category"
-                            class="h-11 shrink-0 rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
+                            class="h-11 shrink-0 cursor-pointer rounded-md border px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 motion-reduce:transition-none"
                             :class="
                                 activeCategory === category
                                     ? 'border-primary bg-primary text-primary-foreground'
@@ -272,7 +317,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                                 v-for="product in section.items"
                                 :key="product.id"
                                 type="button"
-                                class="relative flex flex-col rounded-lg border bg-card p-3 text-left transition-transform duration-100 outline-none hover:border-primary/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
+                                class="relative flex cursor-pointer flex-col rounded-lg border bg-card p-3 text-left transition-transform duration-100 outline-none hover:border-primary/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-[0.98] motion-reduce:transition-none"
                                 :aria-label="productLabel(product)"
                             >
                                 <span
@@ -341,7 +386,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 <Button
                     type="button"
                     variant="ghost"
-                    class="h-11 px-3 font-normal md:h-11"
+                    class="h-11 cursor-pointer px-3 font-normal md:h-11"
                 >
                     <History />
                     Riwayat penjualan
@@ -350,7 +395,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 <Button
                     type="button"
                     variant="ghost"
-                    class="h-11 px-3 font-normal md:h-11"
+                    class="h-11 cursor-pointer px-3 font-normal md:h-11"
                 >
                     <ReceiptText />
                     Struk terakhir
@@ -372,7 +417,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
             </div>
             <Sheet>
                 <SheetTrigger as-child>
-                    <Button class="h-11">Lihat keranjang</Button>
+                    <Button class="h-11 cursor-pointer">Lihat keranjang</Button>
                 </SheetTrigger>
                 <SheetContent
                     side="bottom"
@@ -388,6 +433,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                                 <Button
                                     variant="ghost"
                                     size="icon"
+                                    class="cursor-pointer"
                                     aria-label="Tutup keranjang"
                                 >
                                     <X />
