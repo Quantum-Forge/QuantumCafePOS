@@ -25,8 +25,6 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         ->middleware('throttle:6,1')
         ->name('user-password.update');
 
-    Route::inertia('settings/appearance', 'settings/Appearance')->name('appearance.edit');
-
     Route::middleware('permission:user-management.access')->group(function () {
         Route::get('settings/users', [UserController::class, 'index'])->name('users.index');
         Route::get('settings/users/create', [UserController::class, 'create'])

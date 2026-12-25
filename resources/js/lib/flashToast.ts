@@ -13,4 +13,15 @@ export function initializeFlashToast(): void {
 
         toast[data.type](data.message);
     });
+
+    // Every server-side validation/auth error surfaces as a snackbar.
+    router.on('error', (event) => {
+        const errors = (event as CustomEvent).detail?.errors as
+            | Record<string, string>
+            | undefined;
+
+        for (const message of new Set(Object.values(errors ?? {}))) {
+            toast.error(message, { id: message });
+        }
+    });
 }

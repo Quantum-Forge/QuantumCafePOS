@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link, router } from '@inertiajs/vue3';
-import { LogOut, Settings } from '@lucide/vue';
+import { LogOut, Monitor, Moon, Settings, Sun } from '@lucide/vue';
+import { useAppearance } from '@/composables/useAppearance';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -16,6 +17,14 @@ type Props = {
     user: User;
 };
 
+const { appearance, updateAppearance } = useAppearance();
+
+const themes = [
+    { value: 'light', Icon: Sun, label: 'Terang' },
+    { value: 'dark', Icon: Moon, label: 'Gelap' },
+    { value: 'system', Icon: Monitor, label: 'Sistem' },
+] as const;
+
 const handleLogout = () => {
     router.flushAll();
 };
@@ -28,6 +37,32 @@ defineProps<Props>();
         <div class="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
             <UserInfo :user="user" :show-email="true" />
         </div>
+        <DropdownMenuSeparator />
+    <div class="grid gap-1.5 px-2 py-1.5">
+        <div
+            role="radiogroup"
+            aria-labelledby="theme-label"
+            class="grid grid-cols-3 gap-1 rounded-lg bg-muted p-1"
+        >
+            <button
+                v-for="{ value, Icon, label } in themes"
+                :key="value"
+                type="button"
+                role="radio"
+                :aria-checked="appearance === value"
+                :class="[
+                    'flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none',
+                    appearance === value
+                        ? 'bg-background font-medium text-foreground shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground',
+                ]"
+                @click="updateAppearance(value)"
+            >
+                <component :is="Icon" class="size-3.5" />
+                {{ label }}
+            </button>
+        </div>
+    </div>
     </DropdownMenuLabel>
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
@@ -38,7 +73,6 @@ defineProps<Props>();
             </Link>
         </DropdownMenuItem>
     </DropdownMenuGroup>
-    <DropdownMenuSeparator />
     <DropdownMenuItem :as-child="true">
         <Link
             class="block w-full cursor-pointer"

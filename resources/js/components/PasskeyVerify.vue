@@ -3,7 +3,8 @@ import type { UrlMethodPair } from '@inertiajs/core';
 import { router } from '@inertiajs/vue3';
 import { usePasskeyVerify } from '@laravel/passkeys/vue';
 import { KeyRound } from '@lucide/vue';
-import InputError from '@/components/InputError.vue';
+import { watch } from 'vue';
+import { toast } from 'vue-sonner';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
@@ -33,6 +34,12 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
         router.visit(response.redirect ?? '/dashboard');
     },
 });
+
+watch(error, (message) => {
+    if (message) {
+        toast.error(message, { id: message });
+    }
+});
 </script>
 
 <template>
@@ -41,7 +48,7 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
             <Button
                 type="button"
                 variant="outline"
-                class="w-full"
+                class="h-12 w-full rounded-xl"
                 @click="verify"
                 :disabled="isLoading"
             >
@@ -53,18 +60,14 @@ const { verify, isLoading, error, isSupported } = usePasskeyVerify({
                         : (props.label ?? 'Sign in with a passkey')
                 }}
             </Button>
-
-            <div v-if="error" class="text-center">
-                <InputError :message="error" />
-            </div>
         </div>
 
-        <div class="relative my-6">
+        <div class="relative mt-5">
             <div class="absolute inset-0 flex items-center">
                 <Separator class="w-full" />
             </div>
-            <div class="relative flex justify-center text-xs uppercase">
-                <span class="bg-background px-2 text-muted-foreground">
+            <div class="relative flex justify-center text-xs">
+                <span class="bg-card px-2 text-muted-foreground">
                     {{ props.separator ?? 'Or continue with email' }}
                 </span>
             </div>

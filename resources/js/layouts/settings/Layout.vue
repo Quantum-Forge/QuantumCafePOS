@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import {
-    Palette,
     Shield,
     ShieldCheck,
     UserRound,
@@ -41,11 +40,6 @@ const navGroups = computed<NavGroup[]>(() => {
                     title: 'Keamanan',
                     href: '/settings/security',
                     icon: Shield,
-                },
-                {
-                    title: 'Tampilan',
-                    href: '/settings/appearance',
-                    icon: Palette,
                 },
             ],
         },

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
-import InputError from '@/components/InputError.vue';
 import PasskeyVerify from '@/components/PasskeyVerify.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import TextLink from '@/components/TextLink.vue';
@@ -23,6 +22,8 @@ defineProps<{
     status?: string;
     canResetPassword: boolean;
 }>();
+
+const field = 'h-12 rounded-xl border-0 bg-muted px-4 shadow-none md:h-12';
 </script>
 
 <template>
@@ -59,9 +60,10 @@ defineProps<{
                     v-focus
                     :tabindex="1"
                     autocomplete="email"
+                    :class="field"
+                    :aria-invalid="!!errors.email"
                     placeholder="email@example.com"
                 />
-                <InputError :message="errors.email" />
             </div>
 
             <div class="grid gap-2">
@@ -82,9 +84,10 @@ defineProps<{
                     required
                     :tabindex="2"
                     autocomplete="current-password"
+                    :class="field"
+                    :aria-invalid="!!errors.password"
                     placeholder="Kata sandi"
                 />
-                <InputError :message="errors.password" />
             </div>
 
             <div class="flex items-center justify-between">
@@ -96,7 +99,7 @@ defineProps<{
 
             <Button
                 type="submit"
-                class="mt-4 w-full"
+                class="mt-2 h-12 w-full rounded-xl"
                 :tabindex="4"
                 :disabled="processing"
                 data-test="login-button"

@@ -108,6 +108,19 @@
     --sidebar-accent-foreground: #1d4ed8;
     --sidebar-border: #d6dbe1;
     --sidebar-ring: #1d4ed8;
+    --auth-deep: #1b2f9e;
+    --auth-mid: #2563eb;
+    --auth-bright: #4cc3ff;
+}
+
+.auth-panel {
+    background:
+        radial-gradient(
+            ellipse at 30% 60%,
+            var(--auth-bright) 0%,
+            transparent 65%
+        ),
+        linear-gradient(160deg, var(--auth-deep), var(--auth-mid) 55%, var(--auth-deep));
 }
 
 .dark {
