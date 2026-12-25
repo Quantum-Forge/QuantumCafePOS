@@ -1,16 +1,9 @@
 <script setup lang="ts">
 import { Head, Link } from '@inertiajs/vue3';
-import { Button } from '@/components/ui/button';
+import DataTable, { type DataTableColumn } from '@/components/DataTable.vue';
 import { Badge } from '@/components/ui/badge';
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableEmpty,
-    TableHead,
-    TableHeader,
-    TableRow,
-} from '@/components/ui/table';
+import { Button } from '@/components/ui/button';
+
 type ManagedUser = {
     id: number;
     name: string;
@@ -22,6 +15,30 @@ type ManagedUser = {
 defineProps<{
     users: ManagedUser[];
 }>();
+
+const columns: DataTableColumn<ManagedUser>[] = [
+    {
+        id: 'name',
+        header: 'Nama',
+        accessorKey: 'name',
+        cellClass: 'font-medium',
+    },
+    { id: 'email', header: 'Email', accessorKey: 'email' },
+    { id: 'role', header: 'Role', accessorKey: 'role' },
+    {
+        id: 'is_active',
+        header: 'Status',
+        accessorFn: (user) => (user.is_active ? 'Aktif' : 'Nonaktif'),
+    },
+    {
+        id: 'actions',
+        header: 'Aksi',
+        sortable: false,
+        searchable: false,
+        headerClass: 'text-right',
+        cellClass: 'text-right',
+    },
+];
 
 defineOptions({
     layout: {
@@ -52,50 +69,32 @@ defineOptions({
             </Button>
         </div>
 
-        <div class="overflow-hidden rounded-md border border-border bg-card">
-            <Table>
-                <TableHeader>
-                    <TableRow class="hover:bg-transparent">
-                        <TableHead>Nama</TableHead>
-                        <TableHead>Email</TableHead>
-                        <TableHead>Role</TableHead>
-                        <TableHead>Status</TableHead>
-                        <TableHead class="text-right">Aksi</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    <TableEmpty v-if="users.length === 0" :colspan="5">
-                        Belum ada pengguna. Tambah kasir atau staf untuk mulai
-                        memakai sistem.
-                    </TableEmpty>
-                    <TableRow v-for="user in users" :key="user.id">
-                        <TableCell class="font-medium">{{ user.name }}</TableCell>
-                        <TableCell>{{ user.email }}</TableCell>
-                        <TableCell>
-                            <Badge variant="secondary">{{ user.role }}</Badge>
-                        </TableCell>
-                        <TableCell>
-                            <Badge
-                                :variant="user.is_active ? 'secondary' : 'outline'"
-                            >
-                                {{ user.is_active ? 'Aktif' : 'Nonaktif' }}
-                            </Badge>
-                        </TableCell>
-                        <TableCell class="text-right">
-                            <Button
-                                v-permission="'user-management.edit'"
-                                variant="outline"
-                                size="sm"
-                                as-child
-                            >
-                                <Link :href="`/settings/users/${user.id}/edit`">
-                                    Ubah
-                                </Link>
-                            </Button>
-                        </TableCell>
-                    </TableRow>
-                </TableBody>
-            </Table>
-        </div>
+        <DataTable
+            :data="users"
+            :columns="columns"
+            search-placeholder="Cari nama, email, atau role"
+            empty-text="Belum ada pengguna. Tambah kasir atau staf untuk mulai memakai sistem."
+            no-results-text="Tidak ada pengguna yang cocok."
+            row-label="pengguna"
+        >
+            <template #cell-role="{ row }: { row: ManagedUser }">
+                <Badge variant="secondary">{{ row.role }}</Badge>
+            </template>
+            <template #cell-is_active="{ row }: { row: ManagedUser }">
+                <Badge :variant="row.is_active ? 'secondary' : 'outline'">
+                    {{ row.is_active ? 'Aktif' : 'Nonaktif' }}
+                </Badge>
+            </template>
+            <template #cell-actions="{ row }: { row: ManagedUser }">
+                <Button
+                    v-permission="'user-management.edit'"
+                    variant="outline"
+                    size="sm"
+                    as-child
+                >
+                    <Link :href="`/settings/users/${row.id}/edit`">Ubah</Link>
+                </Button>
+            </template>
+        </DataTable>
     </div>
 </template>
