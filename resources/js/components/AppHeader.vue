@@ -8,6 +8,7 @@ import {
     Package,
     Settings,
     ShoppingCart,
+    Store,
     Warehouse,
 } from '@lucide/vue';
 import { useFullscreen, useNow } from '@vueuse/core';
@@ -170,15 +171,27 @@ const canFullscreen = computed(
 
         <Link
             :href="home"
+            :aria-label="page.props.name"
             class="flex h-11 shrink-0 items-center gap-2 rounded-md px-1 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-            <AppLogoIcon class="size-7 shrink-0 text-primary" />
             <span
-                class="hidden truncate text-base font-semibold sm:inline lg:hidden 2xl:inline"
+                class="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
+            >
+                <AppLogoIcon class="size-5" />
+            </span>
+            <span
+                class="hidden truncate text-sm font-semibold sm:inline lg:hidden 2xl:inline"
             >
                 {{ page.props.name }}
             </span>
         </Link>
+
+        <div
+            class="ml-2 hidden h-8 shrink-0 items-center gap-2 rounded-md border bg-muted px-3 text-sm md:flex"
+        >
+            <Store class="size-4 text-muted-foreground" />
+            <span>Outlet utama</span>
+        </div>
 
         <nav
             aria-label="Menu utama"
@@ -206,14 +219,16 @@ const canFullscreen = computed(
         </nav>
 
         <div class="ml-auto flex items-center gap-2">
-            <div class="hidden flex-col items-end leading-tight lg:flex">
+            <div
+                class="hidden flex-col items-end leading-tight whitespace-nowrap lg:flex"
+            >
                 <time
-                    class="text-sm font-medium tabular-nums"
+                    class="text-sm font-semibold tabular-nums"
                     :datetime="now.toISOString()"
                 >
                     {{ timeFormat.format(now) }}
                 </time>
-                <span class="hidden text-sm text-muted-foreground xl:block">
+                <span class="hidden text-sm text-muted-foreground 2xl:block">
                     {{ dateFormat.format(now) }}
                 </span>
             </div>
@@ -231,6 +246,8 @@ const canFullscreen = computed(
                 <Maximize2 v-else />
             </Button>
 
+            <div class="h-8 w-px bg-border" />
+
             <DropdownMenu v-if="user">
                 <DropdownMenuTrigger as-child>
                     <Button
@@ -239,19 +256,19 @@ const canFullscreen = computed(
                         :aria-label="`Menu pengguna ${user.name}`"
                     >
                         <span
-                            class="grid size-8 shrink-0 place-items-center rounded-full bg-muted text-sm font-medium"
+                            class="grid size-8 shrink-0 place-items-center rounded-full border border-primary/20 bg-accent text-sm font-semibold text-accent-foreground"
                         >
                             {{ getInitials(user.name) }}
                         </span>
                         <span
-                            class="hidden text-left text-sm leading-tight 2xl:block"
+                            class="hidden max-w-40 text-left text-sm leading-tight xl:block"
                         >
-                            <span class="block font-medium">{{
+                            <span class="block truncate font-medium">{{
                                 user.name
                             }}</span>
                             <span
                                 v-if="page.props.auth.role"
-                                class="block font-normal text-muted-foreground"
+                                class="block truncate font-normal text-muted-foreground"
                             >
                                 {{ page.props.auth.role }}
                             </span>
