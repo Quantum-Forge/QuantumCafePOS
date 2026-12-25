@@ -27,7 +27,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $accounts = [
-            ['name' => 'Super Admin GAICHA', 'email' => 'pemilik@gaicha.test', 'role' => PermissionCatalog::SUPER_ADMIN],
+            ['name' => 'Super Admin GAICHA', 'email' => 'briancavarelthomas@gmail.com', 'role' => PermissionCatalog::SUPER_ADMIN],
             ['name' => 'Kasir GAICHA', 'email' => 'kasir@gaicha.test', 'role' => 'Kasir'],
             ['name' => 'Staf GAICHA', 'email' => 'staf@gaicha.test', 'role' => 'Staf'],
         ];

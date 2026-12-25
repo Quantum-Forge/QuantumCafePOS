@@ -17,7 +17,7 @@ return new class extends Migration
             ->update(['role' => 'Super Admin']);
 
         DB::table('users')
-            ->where('email', 'pemilik@gaicha.test')
+            ->where('email', 'briancavarelthomas@gmail.com')
             ->update(['name' => 'Super Admin GAICHA']);
     }
 
@@ -33,7 +33,7 @@ return new class extends Migration
             ->update(['role' => 'Pemilik']);
 
         DB::table('users')
-            ->where('email', 'pemilik@gaicha.test')
+            ->where('email', 'briancavarelthomas@gmail.com')
             ->update(['name' => 'Pemilik GAICHA']);
     }
 };
