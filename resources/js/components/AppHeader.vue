@@ -12,7 +12,7 @@ import {
     Warehouse,
 } from '@lucide/vue';
 import { useFullscreen, useNow } from '@vueuse/core';
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,6 +20,13 @@ import {
     DropdownMenuContent,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
 import {
     Sheet,
     SheetClose,
@@ -74,6 +81,7 @@ const mainNavItems = computed<NavItem[]>(() => {
             icon: Settings,
             permissions: [
                 'settings.access',
+                'outlet-management.access',
                 'user-management.access',
                 'role-management.access',
             ],
@@ -118,6 +126,27 @@ const canFullscreen = computed(
 const isPos = computed(
     () => currentUrl.value === '/pos' || currentUrl.value.startsWith('/pos/'),
 );
+
+const outlets = computed(() => {
+    const list = page.props.auth.outlets ?? [];
+
+    if (list.length > 0) {
+        return list;
+    }
+
+    return page.props.auth.outlet
+        ? [page.props.auth.outlet]
+        : [{ id: 0, name: 'Outlet utama' }];
+});
+
+// ponytail: local outlet pick only. Persist switch + query scope when multi-cabang ships.
+const selectedOutletId = ref(
+    String(page.props.auth.outlet?.id ?? outlets.value[0]?.id ?? 0),
+);
+
+function onOutletChange(value: unknown): void {
+    selectedOutletId.value = String(value ?? selectedOutletId.value);
+}
 </script>
 
 <template>
@@ -189,12 +218,28 @@ const isPos = computed(
             </span>
         </Link>
 
-        <div
-            class="ml-2 hidden h-8 shrink-0 items-center gap-2 rounded-md border bg-muted px-3 text-sm md:flex"
+        <Select
+            :model-value="selectedOutletId"
+            @update:model-value="onOutletChange"
         >
-            <Store class="size-4 text-muted-foreground" />
-            <span>Outlet utama</span>
-        </div>
+            <SelectTrigger
+                size="sm"
+                class="ml-2 hidden bg-muted md:flex"
+                aria-label="Pilih outlet"
+            >
+                <Store class="size-4 text-muted-foreground" />
+                <SelectValue placeholder="Pilih outlet" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem
+                    v-for="outlet in outlets"
+                    :key="outlet.id"
+                    :value="String(outlet.id)"
+                >
+                    {{ outlet.name }}
+                </SelectItem>
+            </SelectContent>
+        </Select>
 
         <nav
             aria-label="Menu utama"

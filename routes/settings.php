@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Settings\OutletController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\RoleController;
 use App\Http\Controllers\Settings\SecurityController;
@@ -24,6 +25,25 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
     Route::put('settings/password', [SecurityController::class, 'update'])
         ->middleware('throttle:6,1')
         ->name('user-password.update');
+
+    Route::middleware('permission:outlet-management.access')->group(function () {
+        Route::get('settings/outlets', [OutletController::class, 'index'])->name('outlets.index');
+        Route::get('settings/outlets/create', [OutletController::class, 'create'])
+            ->middleware('permission:outlet-management.create')
+            ->name('outlets.create');
+        Route::post('settings/outlets', [OutletController::class, 'store'])
+            ->middleware('permission:outlet-management.create')
+            ->name('outlets.store');
+        Route::get('settings/outlets/{outlet}/edit', [OutletController::class, 'edit'])
+            ->middleware('permission:outlet-management.edit')
+            ->name('outlets.edit');
+        Route::put('settings/outlets/{outlet}', [OutletController::class, 'update'])
+            ->middleware('permission:outlet-management.edit')
+            ->name('outlets.update');
+        Route::delete('settings/outlets/{outlet}', [OutletController::class, 'destroy'])
+            ->middleware('permission:outlet-management.delete')
+            ->name('outlets.destroy');
+    });
 
     Route::middleware('permission:user-management.access')->group(function () {
         Route::get('settings/users', [UserController::class, 'index'])->name('users.index');

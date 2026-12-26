@@ -34,6 +34,7 @@ test('super admins can open every phase 1 screen', function (string $route) {
     'inventory.index',
     'users.index',
     'roles.index',
+    'outlets.index',
 ]);
 
 test('cashier granted products.edit can open product edit', function () {

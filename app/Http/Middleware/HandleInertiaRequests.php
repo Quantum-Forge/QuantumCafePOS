@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Outlet;
 use App\Support\HomePath;
 use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
@@ -22,6 +23,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $user?->loadMissing(['outlet' => fn ($query) => $query->select(['id', 'name'])]);
 
         return [
             ...parent::share($request),
@@ -33,6 +35,14 @@ class HandleInertiaRequests extends Middleware
                     ? []
                     : ($user->isSuperAdmin() ? PermissionCatalog::all() : $user->permission_list),
                 'home' => HomePath::for($user),
+                'outlet' => $user?->outlet,
+                // ponytail: all active outlets for header select. Scope by assignment when multi-cabang ships.
+                'outlets' => $user === null
+                    ? []
+                    : Outlet::query()
+                        ->where('is_active', true)
+                        ->orderBy('name')
+                        ->get(['id', 'name']),
             ],
         ];
     }

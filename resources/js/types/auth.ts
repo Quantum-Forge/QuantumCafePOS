@@ -1,3 +1,8 @@
+export type OutletOption = {
+    id: number;
+    name: string;
+};
+
 export type User = {
     id: number;
     name: string;
@@ -7,6 +12,8 @@ export type User = {
     two_factor_enabled?: boolean;
     role?: string;
     is_active?: boolean;
+    outlet_id?: number | null;
+    outlet?: OutletOption | null;
     permission_list?: string[];
     created_at: string;
     updated_at: string;
@@ -18,6 +25,8 @@ export type Auth = {
     role: string | null;
     permissions: string[];
     home: string;
+    outlet: OutletOption | null;
+    outlets: OutletOption[];
 };
 
 export type Passkey = {

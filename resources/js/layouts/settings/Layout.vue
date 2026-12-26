@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/vue3';
 import {
     Shield,
     ShieldCheck,
+    Store,
     UserRound,
     Users,
 } from '@lucide/vue';
@@ -46,6 +47,14 @@ const navGroups = computed<NavGroup[]>(() => {
     ];
 
     const adminItems: NavItem[] = [];
+
+    if (can('outlet-management.access')) {
+        adminItems.push({
+            title: 'Outlet',
+            href: '/settings/outlets',
+            icon: Store,
+        });
+    }
 
     if (can('user-management.access')) {
         adminItems.push({

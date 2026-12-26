@@ -57,6 +57,17 @@ class PermissionCatalog
                 ],
             ],
             [
+                'key' => 'outlet-management',
+                'label' => 'Outlet',
+                'permissions' => [
+                    ['name' => 'outlet-management.access', 'action' => 'access', 'label' => 'Akses'],
+                    ['name' => 'outlet-management.create', 'action' => 'create', 'label' => 'Buat'],
+                    ['name' => 'outlet-management.read', 'action' => 'read', 'label' => 'Lihat'],
+                    ['name' => 'outlet-management.edit', 'action' => 'edit', 'label' => 'Ubah'],
+                    ['name' => 'outlet-management.delete', 'action' => 'delete', 'label' => 'Hapus'],
+                ],
+            ],
+            [
                 'key' => 'user-management',
                 'label' => 'Pengguna',
                 'permissions' => [
